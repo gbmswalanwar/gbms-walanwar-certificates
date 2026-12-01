@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<section class="panel narrow">
+{% if cert %}<p class="eyebrow">CERTIFICATE CHECK</p><h1>Verification Result</h1><div class="status {{cert.status|lower}}">{{cert.status}}</div>
+<p class="muted">This record matches a certificate entry in the school portal.</p><dl><dt>School</dt><dd>{{school}}</dd><dt>Certificate type</dt><dd>{{cert.cert_type}}</dd><dt>Certificate number</dt><dd>{{cert.cert_no}}</dd><dt>Student name</dt><dd>{{cert.student_name}}</dd><dt>Father's name</dt><dd>{{cert.father_name}}</dd><dt>Class</dt><dd>{{cert.class_name}}</dd><dt>Academic session</dt><dd>{{cert.session_name}}</dd><dt>Issue date</dt><dd>{{cert.issue_date}}</dd></dl>
+{% if cert.status=='VALID' %}<p class="valid-text">This certificate is recorded as valid in the school database.</p>{% else %}<p class="danger-text">This certificate has been revoked. Contact the school for confirmation.</p>{% endif %}
+{% else %}<h1>Certificate Not Found</h1><p class="danger-text">No matching certificate record exists. Treat this certificate as unverified and contact the school.</p>{% endif %}</section>{% endblock %}

@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ school if school else "School Certificate Portal" }}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><header><div class="brand">{{ school or "School Certificate Portal" }}</div><div class="sub">{{ zone or "Zone Baramulla" }} · UDISE {{ udise or "01020201601" }}</div>
+<nav><a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('login') }}">Admin Login</a>{% if session.get('admin') %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('logout') }}">Logout</a>{% endif %}</nav></header>
+<main>{% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>Official certificate verification portal · Contact the school for record corrections.</footer></body></html>
