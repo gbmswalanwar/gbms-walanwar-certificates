@@ -188,7 +188,7 @@ def certificate_pdf(token):
         for i, line in enumerate(cert["details"].splitlines()[:4]):
             c.drawCentredString(w/2, y-2*mm, line[:110])
             y -= 7*mm
-    c.drawImage(qr_buf, w/2-18*mm, 34*mm, 36*mm, 36*mm)
+    c.drawImage(ImageReader(qr_buf), W/2-18*mm, 34*mm, 36*mm, 36*mm)
     c.setFont("Helvetica", 8)
     c.drawCentredString(w/2, 28*mm, "Scan to verify this certificate online")
     c.setFont("Helvetica", 10)
