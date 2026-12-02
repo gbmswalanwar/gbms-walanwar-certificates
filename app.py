@@ -211,7 +211,10 @@ def dashboard():
 
 @app.route("/admin/issue", methods=["GET", "POST"])
 @admin_required
+@app.route("/admin/issue", methods=["GET", "POST"])
+@admin_required
 def issue():
+    cert_no = ""
 
     if request.method == "POST":
 
