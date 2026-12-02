@@ -1,4 +1,5 @@
 Flask>=3.0,<4
 qrcode[pil]>=7.4,<9
 reportlab>=4.0,<5
- gunicorn>=21,<24
+gunicorn>=21,<24
+psycopg2-binary>=2.9,<3
