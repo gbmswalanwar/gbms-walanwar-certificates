@@ -209,10 +209,74 @@ def dashboard():
 
 # ---------------- ISSUE CERTIFICATE ----------------
 
+
 @app.route("/admin/issue", methods=["GET", "POST"])
 @admin_required
-@app.route("/admin/issue", methods=["GET", "POST"])
-@admin_required
+def issue():
+
+    if request.method == "POST":
+
+        cert_no = request.form.get("cert_no", "").strip().upper()
+        cert_type = request.form.get("cert_type", "").strip()
+        student = request.form.get("student_name", "").strip()
+        father = request.form.get("father_name", "").strip()
+        class_name = request.form.get("class_name", "").strip()
+        session_name = request.form.get("session_name", "").strip()
+        issue_date = request.form.get("issue_date", "").strip()
+        details = request.form.get("details", "").strip()
+
+        if not all([
+            cert_no, cert_type, student, father,
+            class_name, session_name, issue_date
+        ]):
+            flash("Please complete all required fields.")
+            return render_template("issue.html")
+
+        try:
+            datetime.strptime(issue_date, "%Y-%m-%d")
+        except ValueError:
+            flash("Invalid issue date.")
+            return render_template("issue.html")
+
+        token = secrets.token_urlsafe(24)
+
+        try:
+            with db() as con:
+
+                con.execute(
+                    "SELECT id FROM certificates WHERE cert_no = %s",
+                    (cert_no,)
+                )
+
+                if con.fetchone():
+                    flash("This certificate number already exists.")
+                    return render_template("issue.html")
+
+                con.execute("""
+                    INSERT INTO certificates (
+                        cert_no, token, cert_type, student_name,
+                        father_name, class_name, session_name,
+                        issue_date, details, status, created_at
+                    )
+                    VALUES (
+                        %s, %s, %s, %s, %s, %s,
+                        %s, %s, %s, 'VALID', %s
+                    )
+                """, (
+                    cert_no, token, cert_type, student,
+                    father, class_name, session_name,
+                    issue_date, details,
+                    datetime.utcnow().isoformat()
+                ))
+
+        except psycopg2.errors.UniqueViolation:
+            flash("This certificate number already exists.")
+            return render_template("issue.html")
+
+        return redirect(url_for("certificate_pdf", token=token))
+
+    return render_template("issue.html")
+
 def issue():
     cert_no = ""
 
