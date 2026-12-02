@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ school or "Government Boys Middle School Walanwar" }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
     <style>
         .school-header {
             display: flex;
@@ -15,6 +16,7 @@
             background: #17385d;
             color: white;
         }
+
         .school-header img {
             width: 75px;
             height: 75px;
@@ -22,25 +24,30 @@
             background: white;
             border-radius: 50%;
         }
+
         .school-title {
             font-size: 20px;
             font-weight: bold;
         }
+
         .school-subtitle {
             font-size: 13px;
             margin-top: 5px;
         }
     </style>
 </head>
+
 <body>
 
 <header>
     <div class="school-header">
         <img src="{{ url_for('static', filename='logo.png') }}" alt="School Logo">
+
         <div>
             <div class="school-title">
                 GOVERNMENT BOYS MIDDLE SCHOOL
             </div>
+
             <div class="school-subtitle">
                 Walanwar, Zone Baramulla, Pin Code 193301
                 <br>
@@ -50,16 +57,25 @@
     </div>
 
     <nav>
-        <a href="{{ url_for('home') }}">Home</a>
-        <a href="{{ url_for('login') }}">Admin Login</a>
+
         {% if session.get('admin') %}
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% elif request.endpoint != 'verify' %}
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('login') }}">Admin Login</a>
+
         {% endif %}
+
     </nav>
 </header>
 
 <main>
+
     {% with messages = get_flashed_messages() %}
         {% if messages %}
             <div class="notice">
@@ -71,6 +87,7 @@
     {% endwith %}
 
     {% block content %}{% endblock %}
+
 </main>
 
 <footer>
